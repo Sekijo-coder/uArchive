@@ -1,0 +1,28 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Thesis;
+use App\Models\ThesisAuthor;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends Factory<ThesisAuthor>
+ */
+class ThesisAuthorFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'thesis_id' => Thesis::factory(),
+            'name' => fake()->name(),
+            'student_number' => fake()->numerify('20#########'),
+            'order' => 1,
+        ];
+    }
+}
