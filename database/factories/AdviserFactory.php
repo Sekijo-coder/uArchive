@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Adviser;
 use App\Models\User;
+use Database\Factories\Support\FilipinoNames;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -19,7 +20,7 @@ class AdviserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
+            'name' => FilipinoNames::facultyName(fake()),
             'email' => fake()->unique()->safeEmail(),
             'user_id' => null,
             'is_active' => true,

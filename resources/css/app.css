@@ -6,11 +6,30 @@
 @source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
 @source '../../vendor/livewire/flux/stubs/**/*.blade.php';
 
-@custom-variant dark (&:where(.dark, .dark *));
+/*
+ * uArchive is light-only. Flux ships dark: styles, and without a custom variant
+ * Tailwind would apply them from the OS preference. Point the variant at a class
+ * nothing ever sets so dark styles can never activate.
+ */
+@custom-variant dark (&:where(.uarchive-dark-mode-disabled, .uarchive-dark-mode-disabled *));
 
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
+    /* CCSS R&D green. 800 is the brand color (#0B4D2C). */
+    --color-primary-50: #effbf5;
+    --color-primary-100: #dbf5e8;
+    --color-primary-200: #b9e9d1;
+    --color-primary-300: #86d4ad;
+    --color-primary-400: #4dbb85;
+    --color-primary-500: #309763;
+    --color-primary-600: #1d7c4d;
+    --color-primary-700: #12643a;
+    --color-primary-800: #0b4d2c;
+    --color-primary-900: #083a21;
+    --color-primary-950: #042514;
+
+    /* Neutral grays. Flux hard-codes zinc, so zinc is re-pointed to pure neutral. */
     --color-zinc-50: #fafafa;
     --color-zinc-100: #f5f5f5;
     --color-zinc-200: #e5e5e5;
@@ -23,27 +42,31 @@
     --color-zinc-900: #171717;
     --color-zinc-950: #0a0a0a;
 
-    --color-accent: var(--color-neutral-800);
-    --color-accent-content: var(--color-neutral-800);
+    /* Flux accent: button background, text/link color, text on accent. */
+    --color-accent: var(--color-primary-800);
+    --color-accent-content: var(--color-primary-800);
     --color-accent-foreground: var(--color-white);
 }
 
-@layer theme {
-    .dark {
-        --color-accent: var(--color-white);
-        --color-accent-content: var(--color-white);
-        --color-accent-foreground: var(--color-neutral-800);
-    }
-}
-
 @layer base {
+    /* Keep native controls (scrollbars, selects, date pickers) light on dark-mode systems. */
+    :root {
+        color-scheme: light;
+    }
 
     *,
     ::after,
     ::before,
     ::backdrop,
     ::file-selector-button {
-        border-color: var(--color-gray-200, currentColor);
+        border-color: var(--color-neutral-200, currentColor);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+        outline: 2px solid var(--color-accent-content);
+        outline-offset: 2px;
     }
 }
 
@@ -58,7 +81,7 @@
 input:focus[data-flux-control],
 textarea:focus[data-flux-control],
 select:focus[data-flux-control] {
-    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+    @apply outline-hidden ring-2 ring-accent-content/40;
 }
 
 /* \[:where(&)\]:size-4 {

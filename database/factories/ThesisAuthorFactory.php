@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Thesis;
 use App\Models\ThesisAuthor;
+use Database\Factories\Support\FilipinoNames;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -20,7 +21,7 @@ class ThesisAuthorFactory extends Factory
     {
         return [
             'thesis_id' => Thesis::factory(),
-            'name' => fake()->name(),
+            'name' => FilipinoNames::fullName(fake()),
             'student_number' => fake()->numerify('20#########'),
             'order' => 1,
         ];

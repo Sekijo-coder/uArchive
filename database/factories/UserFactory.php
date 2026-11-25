@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Enums\UserRole;
 use App\Models\User;
+use Database\Factories\Support\FilipinoNames;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -26,7 +27,7 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
+            'name' => FilipinoNames::fullName(fake(), withMiddleInitial: false),
             'email' => fake()->unique()->safeEmail(),
             'role' => UserRole::Student,
             'student_number' => null,
